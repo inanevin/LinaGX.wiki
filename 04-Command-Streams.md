@@ -75,3 +75,5 @@ LinaGX::SubmitDesc transferSubmit = {
 m_lgx->SubmitCommandStreams(transferSubmit);
 ```
 This example submits a transfer stream to the primary transfer queue. GPU will not wait for any prior work and begin the transfers immediately, however it will signal a semaphore when the transfers are done. This semaphore can be waited on when submitting a graphics stream.
+
+Check out the `Commands.hpp` file for a list of all available backend commands and documented API details.
