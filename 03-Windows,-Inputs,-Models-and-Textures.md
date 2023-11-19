@@ -17,7 +17,20 @@ Window API is an extensive and powerful API, enabling you to customize the windo
 Similar to Window API, you can use the Input API to query input state:
 
 ```cpp
-LinaGX::Input& input = m_lgx->GetInput();
+if (m_controlsEnabled && m_lgx->GetInput().GetKey(LINAGX_KEY_ESCAPE))
+{
+    m_controlsEnabled = false;
+    m_mainWindow->SetMouseVisible(true);
+    m_mainWindow->FreeMouse();
+}
+
+if (m_lgx->GetInput().GetMouseButton(LINAGX_MOUSE_0) && !m_controlsEnabled)
+{
+    m_mainWindow->SetMouseVisible(false);
+    m_mainWindow->ConfineMouseToCenter();
+    m_controlsEnabled = true;
+}
+
 ```
 
 Input API, apart from providing classic polling functionality like GetKey, GetKeyDown, GetKeyUp, it also provides some utilities for character and text parsing, getting character masks, keycodes, querying control states etc. Check out `Input.hpp` file for documented API details.
