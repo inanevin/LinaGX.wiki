@@ -13,7 +13,7 @@ LinaGX::CommandStreamDesc desc = {
 LinaGX::CommandStream* graphicsStream = m_lgx->CreateCommandStream(desc);
 ```
 
-As can be seen, command streams of type Graphics, Transfer or Compute can be created. While creating a stream, you are required to define the maximum number of commands to be allocated, total memory limit, aux memory limit and constant block memory limit for the stream.
+Command streams of type Graphics, Transfer or Compute can be created. While creating a stream, you are required to define the maximum number of commands to be allocated, total memory limit, aux memory limit and constant block memory limit for the stream.
 
 After the stream is created, recording commands is straightforward:
 
@@ -28,7 +28,7 @@ copyTexture->srcMip                 = 0;
 ```
 You use AddCommand function to emplace a command of type T. All commands are prefixed with 'CMD'. After emplacing the command, you get a pointer to the memory where the command was emplaced where you can directly mutate the command parameters.
 
-Some commands have parameters as pointers to an allocated memory. However, as the commands are not executed when you emplace them, but when you actually call `m_lgx->CloseCommandStreams()`, it is possible that by the time commands are executed those memories they point to are long gone. This is especially a pitfall when declaring arrays on the stack, pointing them within the command, then executing the command way after the function exited. For such cases, commands have an auxiliary memory pool that you can write any data to, defined by the `auxMemorySize` while creating the command stream.
+Some commands have parameters as pointers to an allocated memory. However, as the commands are not executed when you emplace them, but when you actually call `m_lgx->CloseCommandStreams()`, it is possible that by the time commands are executed those memory blocks they point to are long gone. This is especially a pitfall when declaring arrays for example on the stack, pointing them within the command, then executing the command way after the function exited. For such cases, commands have an auxiliary memory pool that you can write any data to, defined by the `auxMemorySize` while creating the command stream.
 
 ```cpp
 LinaGX::CMDCopyBufferToTexture2D* copyTxt = pfd.transferStream->AddCommand<LinaGX::CMDCopyBufferToTexture2D>();
