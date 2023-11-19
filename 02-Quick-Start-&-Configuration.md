@@ -27,3 +27,7 @@ m_lgx->Initialize();
 **Do not** modify anything from the configuration after you have created a LinaGX instance.
 
 Now all you need in order to start rendering is done, use the instance to perform graphics operations, and deallocate it before terminating your application.
+
+```cpp
+delete m_lgx;
+```
