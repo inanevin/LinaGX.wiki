@@ -2,7 +2,7 @@ This section will briefly explain and show examples of creating swapchains and v
 
 Throughout LinaGX API, whenever you come accross `m_lgx->CreateXXX`, there is very high-likely an equivalent `m_lgx->DestroyXXX` function. Please be advised that you are responsible for cleaning up your resources.
 
-## Swapchains
+# Swapchains
 
 ```cpp
 m_swapchain = m_lgx->CreateSwapchain({
