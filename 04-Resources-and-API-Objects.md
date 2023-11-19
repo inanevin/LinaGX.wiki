@@ -65,14 +65,18 @@ After creating a resource, you could easily map it on a cpu pointer. You don't h
 Similar to resources, texture creation is pretty much the same:
 
 ```cpp
-LinaGX::TextureDesc desc = {
-    .format    = format,
-    .views     = {{0, 1, 0, 0, false}},
-    .flags     = LinaGX::TextureFlags::TF_CopyDest | LinaGX::TextureFlags::TF_Sampled,
-    .width     = txt.allLevels[0].width,
-    .height    = txt.allLevels[0].height,
-    .mipLevels = static_cast<uint32>(txt.allLevels.size()),
-    .debugName = txt.path.c_str(),
+std::vector<LinaGX::ViewDesc> views;
+views.push_back({0, 0, 0, 0, true});
+
+LinaGX::TextureDesc desc{
+    .type        = LinaGX::TextureType::Texture2D,
+    .format      = LinaGX::Format::R16G16B16A16_SFLOAT,
+    .views       = views,
+    .flags       = TextureFlags::TF_ColorAttachment | TextureFlags::TF_Sampled | TextureFlags::TF_CopyDest | TextureFlags::TF_Cubemap,
+    .width       = width,
+    .height      = height,
+    .arrayLength = 6,
+    .debugName   = debugName,
 };
 
 txt.gpuHandle = m_lgx->CreateTexture(desc);
