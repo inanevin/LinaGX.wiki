@@ -22,6 +22,13 @@ LinaGX::Input& input = m_lgx->GetInput();
 
 Input API, apart from providing classic polling functionality like GetKey, GetKeyDown, GetKeyUp, it also provides some utilities for character and text parsing, getting character masks, keycodes, querying control states etc. Check out `Input.hpp` file for documented API details.
 
+If you are using Window or Input APIs, make sure that every tick in your application you call:
+```cpp
+m_lgx->TickWindowSystem();
+```
+
+which will poll input state and update windows. This is obligatory in order to have a responsive and functional window/input capabilities.
+
 ### Models and Textures
 
 LinaGX provides couple wrapper functions around stbi_image that enables you to load textures, generate mipmaps on the CPU and load GLTF models using tinygltf.
