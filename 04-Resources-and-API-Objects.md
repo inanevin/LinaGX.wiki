@@ -1,0 +1,125 @@
+This section will briefly explain and show examples of creating swapchains and variety of other resources using LinaGX.
+
+Throughout LinaGX API, whenever you come accross `m_lgx->CreateXXX`, there is very high-likely an equivalent `m_lgx->DestroyXXX` function. Please be advised that you are responsible for cleaning up your resources.
+
+## Swapchains
+
+```cpp
+m_swapchain = m_lgx->CreateSwapchain({
+    .format       = Format::B8G8R8A8_SRGB,
+    .x            = 0,
+    .y            = 0,
+    .width        = m_windowX,
+    .height       = m_windowY,
+    .window       = m_window->GetWindowHandle(),
+    .osHandle     = m_window->GetOSHandle(),
+    .isFullscreen = false,
+    .vsyncStyle   = {VKVsync::None, DXVsync::None},
+});
+```
+
+You should create a swapchain per-application window. If you want to recreate a swapchain for window resize, do not destroy it, but use RecreateSwapchain method:
+
+```cpp
+SwapchainRecreateDesc resizeDesc = {
+    .swapchain    = m_swapchain,
+    .width        = w,
+    .height       = h,
+    .isFullscreen = w == monitor.x && h == monitor.y,
+};
+
+m_lgx->RecreateSwapchain(resizeDesc);
+```
+
+## Resources
+
+```cpp
+LinaGX::ResourceDesc matDataResource = {
+    .size          = sizeof(GPUMaterialData),
+    .typeHintFlags = LinaGX::TH_ConstantBuffer,
+    .heapType      = LinaGX::ResourceHeap::StagingHeap,
+    .debugName     = "Material Data Staging",
+};
+uint32 myResource = m_lgx->CreateResource(matDataResource);
+```
+
+Creating resources are straight-forward, you could create them on CPU, GPU or CPU visible GPU memory. Use type hint flags to hint LinaGX about the type of the resource.
+
+```cpp
+uint8* mapping = nullptr;
+m_lgx->MapResource(myResource, mapping);
+std::memcpy(mapping, &mat.gpuMat, sizeof(GPUMaterialData));
+```
+
+After creating a resource, you could easily map it on a cpu pointer. You don't have to Unmap(), when resources are destroyed they will effectively be unmapped.
+
+## Textures
+
+Similar to resources, texture creation is pretty much the same:
+
+```cpp
+LinaGX::TextureDesc desc = {
+    .format    = format,
+    .views     = {{0, 1, 0, 0, false}},
+    .flags     = LinaGX::TextureFlags::TF_CopyDest | LinaGX::TextureFlags::TF_Sampled,
+    .width     = txt.allLevels[0].width,
+    .height    = txt.allLevels[0].height,
+    .mipLevels = static_cast<uint32>(txt.allLevels.size()),
+    .debugName = txt.path.c_str(),
+};
+
+txt.gpuHandle = m_lgx->CreateTexture(desc);
+```
+
+You could define texture format, how many views for this texture to be created -which can be indexed later in texture operations-, texture usage flags, bounds, mip and array levels etc.
+
+## Samplers
+
+```cpp
+LinaGX::SamplerDesc clampSampler = {
+    .minFilter  = Filter::Linear,
+    .magFilter  = Filter::Linear,
+    .mode       = SamplerAddressMode::ClampToEdge,
+    .mipmapMode = MipmapMode::Linear,
+    .anisotropy = 0,
+    .minLod     = 0.0f,
+    .maxLod     = 1.0f,
+    .mipLodBias = 6.0f,
+};
+m_samplers.push_back(m_lgx->CreateSampler(clampSampler));
+```
+
+## Queues
+
+Queue creation in LinaGX works similarly to DirectX12. Unlike Vulkan, you are able to create as many queues as you want, and LinaGX internally handles and maps those virtual queues to physical queues in the background.
+
+```cpp
+LinaGX::QueueDesc desc = {
+    .type      = LinaGX::CommandType::Compute,
+    .debugName = "Compute Queue",
+};
+m_lgx->CreateQueue(desc);
+```
+
+LinaGX internally creates 3 queues for you, Graphics, Transfer and Compute, which can be accessed via:
+
+```cpp
+uint8 primQueue = m_lgx->GetPrimaryQueue(LinaGX::CommandType::Compute);
+```
+
+These primary queues are created and deleted by LinaGX, you don't have to do anything regarding their lifetime.
+
+## User Semaphores
+
+Users can create custom semaphore objects, increment their values and signal them during queue submission, or wait on them. If you are familiar with DX12 or Vulkan Timeline Semaphores, LinaGX takes the exact same approach to queue synchronization with user semaphores, avoiding binary semaphores but using a value incrementation based approach.
+
+```cpp
+pfd.transferSemaphore      = m_lgx->CreateUserSemaphore();
+```
+
+If you have used a semaphore in a queue submission work, you could wait on it on the CPU as well:
+
+```cpp
+m_lgx->WaitForUserSemaphore(pfd.transferSemaphore, pfd.lastTransferValue);
+```
+
