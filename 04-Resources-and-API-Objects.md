@@ -168,3 +168,41 @@ LinaGX::DescriptorUpdateBufferDesc update = {
 
 m_lgx->DescriptorUpdateBuffer(update);
 ```
+
+## Pipeline Layouts
+
+Although you can automate pipelinle layout creation by using reflection information from LinaGX, it is still possible to create custom pipeline layouts.
+
+``` cpp
+LinaGX::DescriptorBinding binding0 = {
+    .descriptorCount = 1,
+    .type            = LinaGX::DescriptorType::UBO,
+    .stages          = {LinaGX::ShaderStage::Vertex, LinaGX::ShaderStage::Fragment},
+};
+
+LinaGX::DescriptorBinding binding1 = {
+    .descriptorCount = 1,
+    .type            = LinaGX::DescriptorType::SSBO,
+    .stages          = {LinaGX::ShaderStage::Vertex, LinaGX::ShaderStage::Fragment},
+};
+
+LinaGX::DescriptorBinding binding2 = {
+    .descriptorCount = 3,
+    .type            = LinaGX::DescriptorType::SeparateSampler,
+    .stages          = {LinaGX::ShaderStage::Vertex, LinaGX::ShaderStage::Fragment},
+};
+
+LinaGX::DescriptorSetDesc desc = {
+    .bindings = {binding0, binding1, binding2},
+};
+
+LinaGX::PipelineLayoutDesc pipelineLayoutSetGlobal = {
+    .descriptorSetDescriptions = {desc},
+    .constantRanges            = {{{LinaGX::ShaderStage::Fragment, LinaGX::ShaderStage::Vertex}, sizeof(GPUConstants)}},
+};
+
+m_pipelineLayouts[PipelineLayoutType::PL_GlobalSet] = m_lgx->CreatePipelineLayout(pipelineLayoutSetGlobal);
+```
+
+Above example first creates a descriptor set description, and then creates a pipeline layout that uses only 1 descriptor set using that description.
+
