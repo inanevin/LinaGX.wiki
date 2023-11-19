@@ -22,12 +22,27 @@ LinaGX::Input& input = m_lgx->GetInput();
 
 Input API, apart from providing classic polling functionality like GetKey, GetKeyDown, GetKeyUp, it also provides some utilities for character and text parsing, getting character masks, keycodes, querying control states etc. Check out `Input.hpp` file for documented API details.
 
-If you are using Window or Input APIs, make sure that every tick in your application you call:
+### Important Note
+
+If you are using Window or Input APIs, you are responsible for pumping operating system events. This responsibility is delegated to the user for full control over user's own application loop. For example, on Windows you can pump OS messages via:
+
+```cpp
+MSG msg    = {0};
+msg.wParam = 0;
+while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE))
+{
+    TranslateMessage(&msg);
+    DispatchMessage(&msg);
+}
+```
+
+Additionally, you need to make sure that every tick in your application you call:
+
 ```cpp
 m_lgx->TickWindowSystem();
 ```
 
-which will poll input state and update windows. This is obligatory in order to have a responsive and functional window/input capabilities.
+**after pumping OS messages**, which will poll input state and update windows. This is obligatory in order to have a responsive and functional window/input capabilities.
 
 ### Models and Textures
 
