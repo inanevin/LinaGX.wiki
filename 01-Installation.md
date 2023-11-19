@@ -24,3 +24,7 @@ cmake ../ -DLINAGX_BUILD_EXAMPLES=ON -G "Visual Studio 17 2022" -A "x64"
 # After the project files are built, you can build the project via
 cmake --build . --target ALL_BUILD
 ```
+
+## Requirements
+
+On Windows, if you have not disabled Vulkan compilation, you need Vulkan 1.3 SDK installed in your computer.
