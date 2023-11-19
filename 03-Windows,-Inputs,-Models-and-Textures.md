@@ -17,6 +17,9 @@ Window API is an extensive and powerful API, enabling you to customize the windo
 Similar to Window API, you can use the Input API to query input state:
 
 ```cpp
+
+#include "LinaGX/Core/InputMappings.hpp"
+
 if (m_controlsEnabled && m_lgx->GetInput().GetKey(LINAGX_KEY_ESCAPE))
 {
     m_controlsEnabled = false;
