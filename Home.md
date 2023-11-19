@@ -1,6 +1,6 @@
 Welcome to the `LinaGX` wiki!
 
-# LinaVG
+# LinaGX
 
 LinaGX is a cross-platform rendering library that seamlessly integrates Vulkan, DirectX12 and Metal. It accelerates development by offering a unified API that simplifies cross-platform shader compilation, queue management, work submission and synchronization, meanwhile offering extra capabilities such as window management, input, as well as image and GLTF loading.
 
