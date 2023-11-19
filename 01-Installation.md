@@ -27,4 +27,4 @@ cmake --build . --target ALL_BUILD
 
 ## Requirements
 
-On Windows, if you have not disabled Vulkan compilation, you need Vulkan 1.3 SDK installed in your computer.
+On Windows, if you have not disabled Vulkan compilation, you need minimum of Vulkan 1.3 SDK installed in your computer.
