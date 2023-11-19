@@ -7,7 +7,7 @@ LinaGX is a cross-platform rendering library that seamlessly integrates Vulkan, 
 
 # Repository
 
-`LinaGX` repository consist of the library project itself along with an example C++ desktop applications that demonstrates the capability of LinaGX, showing window creation, textures, resources, queue synchronization and many more! Check out the [examples](https://github.com/inanevin/LinaGX/tree/master/Examples) for more information.
+`LinaGX` repository consist of the library project itself along with an example C++ desktop applications that demonstrate the capability of LinaGX, showing window creation, textures, resources, queue synchronization and many more! Check out the [examples](https://github.com/inanevin/LinaGX/tree/master/Examples) for more information.
 
 # Support
 
