@@ -1,0 +1,26 @@
+
+# Installation
+
+Download a release from [Releases](https://github.com/inanevin/LinaGX/releases).
+
+Recommended way of using LinaGX is to link it together with your application using CMake. Alternatively, you can build the CMake project yourself and link to produced binaries, but please mind that you also have to link to the produced dependency binaries, specifically glslang, spirv-cross, dxc, nvapi, pix and also include the DLLs on Windows from LinaGX/Dependencies/bin.
+
+Use ```LINAGX_BUILD_EXAMPLES``` option to build the example projects.
+
+```shell
+
+# Clone LinaGX
+git clone https://github.com/inanevin/LinaGX
+
+# Create a directory for solution directory
+mkdir build_x64
+
+# Navigate to directory
+cd build_x64
+
+# Build LinaGX
+cmake ../ -DLINAGX_BUILD_EXAMPLES=ON -G "Visual Studio 17 2022" -A "x64"
+
+# After the project files are built, you can build the project via
+cmake --build . --target ALL_BUILD
+```
