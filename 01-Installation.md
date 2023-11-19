@@ -3,7 +3,7 @@
 
 Download a release from [Releases](https://github.com/inanevin/LinaGX/releases).
 
-Recommended way of using LinaGX is to link it together with your application using CMake. Alternatively, you can build the CMake project yourself and link to produced binaries, but please mind that you also have to link to the produced dependency binaries, specifically glslang, spirv-cross, dxc, nvapi, pix and also include the DLLs on Windows from LinaGX/Dependencies/bin.
+Recommended way of using LinaGX is to link it together with your application using CMake. Alternatively, you can build the CMake project yourself and link to produced binaries, but please mind that you also have to link to the produced dependency binaries, specifically glslang, spirv-cross. Additionally if using DX12, dxc, nvapi, pix and also include the DLLs on Windows from LinaGX/Dependencies/bin.
 
 Use ```LINAGX_BUILD_EXAMPLES``` option to build the example projects.
 
