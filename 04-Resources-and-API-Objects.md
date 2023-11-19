@@ -123,3 +123,48 @@ If you have used a semaphore in a queue submission work, you could wait on it on
 m_lgx->WaitForUserSemaphore(pfd.transferSemaphore, pfd.lastTransferValue);
 ```
 
+## Descriptor Sets
+
+```cpp
+LinaGX::DescriptorBinding binding0 = {
+    .descriptorCount = 1,
+    .type            = LinaGX::DescriptorType::UBO,
+    .stages          = {LinaGX::ShaderStage::Vertex, LinaGX::ShaderStage::Fragment},
+};
+
+LinaGX::DescriptorBinding binding1 = {
+    .descriptorCount = 4,
+    .type            = LinaGX::DescriptorType::SeparateImage,
+    .stages          = {LinaGX::ShaderStage::Fragment},
+};
+
+LinaGX::DescriptorSetDesc desc = {.bindings = {binding0, binding1}};
+uint16 mySet = m_lgx->CreateDescriptorSet(desc);
+```
+
+LinaGX uses GLSL and takes a Vulkan-based approach to managing resource bindings. For each set you use in your shader, you have to bind an appropriate set, and first you need to create one to do so. When creating the set, you define each binding, their types, descriptor counts, stages and additional properties such as if they are mutable, or unbounded. 
+
+After you have your sets, you can update them with resources or images:
+
+```cpp
+LinaGX::DescriptorUpdateImageDesc imgUpdate = {
+    .setHandle = mat.descriptorSets[i],
+    .binding   = 1,
+    .textures  = {m_textures[mat.gpuMat.baseColor].gpuHandle, m_textures[mat.gpuMat.normal].gpuHandle, m_textures[mat.gpuMat.metallicRoughness].gpuHandle},
+};
+m_lgx->DescriptorUpdateImage(imgUpdate);
+```
+
+Above example updates the set's binding #1 with the given 3 textures. You could also plug-in some samplers to update there, however in this example the descriptor type is Texture2D instead of a Sampler2D. 
+
+Below is an another example updating a descriptor set with a gpu resource:
+
+```cpp
+LinaGX::DescriptorUpdateBufferDesc update = {
+    .setHandle = mat.descriptorSets[i],
+    .binding   = 0,
+    .buffers   = {mat.gpuResources[i]},
+};
+
+m_lgx->DescriptorUpdateBuffer(update);
+```
