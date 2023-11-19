@@ -25,6 +25,8 @@ cmake ../ -DLINAGX_BUILD_EXAMPLES=ON -G "Visual Studio 17 2022" -A "x64"
 cmake --build . --target ALL_BUILD
 ```
 
+By default, LinaGX builds for both Vulkan and DX12 on Windows for runtime switching between graphics APIs. If this is not required for your use case, you can use ```LINAGX_DISABLE_VK``` or ```LINAGX_DISABLE_DX12``` to disable one of the graphics backends. Using both options will fail CMake project generation.
+
 ## Requirements
 
 On Windows, if you have not disabled Vulkan compilation, you need minimum of Vulkan 1.3 SDK installed in your computer.
