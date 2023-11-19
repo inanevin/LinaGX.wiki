@@ -38,8 +38,7 @@ m_lgx->SetSwapchainActive(mySwapchain, false);
 
 This will effectively remove swapchain from submission works, making sure we do not unnecessarily try to acquire an image for it.
 
-
-## Resources
+# Resources
 
 ```cpp
 LinaGX::ResourceDesc matDataResource = {
@@ -61,7 +60,7 @@ std::memcpy(mapping, &mat.gpuMat, sizeof(GPUMaterialData));
 
 After creating a resource, you could easily map it on a cpu pointer. You don't have to Unmap(), when resources are destroyed they will effectively be unmapped.
 
-## Textures
+# Textures
 
 Similar to resources, texture creation is pretty much the same:
 
@@ -81,7 +80,7 @@ txt.gpuHandle = m_lgx->CreateTexture(desc);
 
 You could define texture format, how many views for this texture to be created -which can be indexed later in texture operations-, texture usage flags, bounds, mip and array levels etc.
 
-## Samplers
+# Samplers
 
 ```cpp
 LinaGX::SamplerDesc clampSampler = {
@@ -97,7 +96,7 @@ LinaGX::SamplerDesc clampSampler = {
 m_samplers.push_back(m_lgx->CreateSampler(clampSampler));
 ```
 
-## Queues
+# Queues
 
 Queue creation in LinaGX works similarly to DirectX12. Unlike Vulkan, you are able to create as many queues as you want, and LinaGX internally handles and maps those virtual queues to physical queues in the background.
 
@@ -117,7 +116,7 @@ uint8 primQueue = m_lgx->GetPrimaryQueue(LinaGX::CommandType::Compute);
 
 These primary queues are created and deleted by LinaGX, you don't have to do anything regarding their lifetime.
 
-## User Semaphores
+# User Semaphores
 
 Users can create custom semaphore objects, increment their values and signal them during queue submission, or wait on them. If you are familiar with DX12 or Vulkan Timeline Semaphores, LinaGX takes the exact same approach to queue synchronization with user semaphores, avoiding binary semaphores but using a value incrementation based approach.
 
@@ -131,7 +130,7 @@ If you have used a semaphore in a queue submission work, you could wait on it on
 m_lgx->WaitForUserSemaphore(pfd.transferSemaphore, pfd.lastTransferValue);
 ```
 
-## Descriptor Sets
+# Descriptor Sets
 
 ```cpp
 LinaGX::DescriptorBinding binding0 = {
@@ -177,7 +176,7 @@ LinaGX::DescriptorUpdateBufferDesc update = {
 m_lgx->DescriptorUpdateBuffer(update);
 ```
 
-## Pipeline Layouts
+# Pipeline Layouts
 
 Although you can automate pipelinle layout creation by using reflection information from LinaGX, it is still possible to create custom pipeline layouts.
 
