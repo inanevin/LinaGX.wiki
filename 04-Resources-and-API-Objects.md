@@ -30,6 +30,14 @@ SwapchainRecreateDesc resizeDesc = {
 
 m_lgx->RecreateSwapchain(resizeDesc);
 ```
+In the cases where you don't want to destroy a swapchain, but simply deactivate it, for example when one of the application windows gets hidden, you could use:
+
+```cpp
+m_lgx->SetSwapchainActive(mySwapchain, false);
+```
+
+This will effectively remove swapchain from submission works, making sure we do not unnecessarily try to acquire an image for it.
+
 
 ## Resources
 
