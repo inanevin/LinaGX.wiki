@@ -148,9 +148,9 @@ After you have your sets, you can update them with resources or images:
 
 ```cpp
 LinaGX::DescriptorUpdateImageDesc imgUpdate = {
-    .setHandle = mat.descriptorSets[i],
+    .setHandle = mySet,
     .binding   = 1,
-    .textures  = {m_textures[mat.gpuMat.baseColor].gpuHandle, m_textures[mat.gpuMat.normal].gpuHandle, m_textures[mat.gpuMat.metallicRoughness].gpuHandle},
+    .textures  = {m_textures[mat.gpuMat.baseColor].gpuHandle, m_textures[mat.gpuMat.normal].gpuHandle, m_textures[mat.gpuMat.metallicRoughness].gpuHandle, dummyTexture},
 };
 m_lgx->DescriptorUpdateImage(imgUpdate);
 ```
@@ -161,7 +161,7 @@ Below is an another example updating a descriptor set with a gpu resource:
 
 ```cpp
 LinaGX::DescriptorUpdateBufferDesc update = {
-    .setHandle = mat.descriptorSets[i],
+    .setHandle = mySet,
     .binding   = 0,
     .buffers   = {mat.gpuResources[i]},
 };
