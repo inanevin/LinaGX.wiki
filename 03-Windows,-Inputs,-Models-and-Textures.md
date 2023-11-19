@@ -1,3 +1,5 @@
+### Windowing
+
 LinaGX provides windowing and input capabilities if you want to quickly get up to speed with a project from scratch. Both APIs are accessed from LinaGX::Instance object:
 
 ```cpp
@@ -10,6 +12,8 @@ LinaGX::Window* window = wm.GetWindow(..);
 ```
 Window API is an extensive and powerful API, enabling you to customize the window style and behaviour almost to the full extent of native OS capabilities. You could confine mouse, hide/show, change styles, make transparent windows, query monitor info and do many more. Check out the `Window.hpp` file for documented API details.
 
+### Input
+
 Similar to Window API, you can use the Input API to query input state:
 
 ```cpp
@@ -17,6 +21,8 @@ LinaGX::Input& input = m_lgx->GetInput();
 ```
 
 Input API, apart from providing classic polling functionality like GetKey, GetKeyDown, GetKeyUp, it also provides some utilities for character and text parsing, getting character masks, keycodes, querying control states etc. Check out `Input.hpp` file for documented API details.
+
+### Models and Textures
 
 LinaGX provides couple wrapper functions around stbi_image that enables you to load textures, generate mipmaps on the CPU and load GLTF models using tinygltf.
 
