@@ -54,3 +54,30 @@ _shaderProgramColorPass = _lgx->CreateShader(shaderDesc);
 Notice that you have to pass a blob per-stage, define color and depth attachments, and provide the shader reflection layout. This will automate the shader pipeline layout (or root signature if you will) creation process.
 
 If you prefer, you could also supply custom pipeline layout and custom vertex inputs for any pipeline object you want to create.
+
+```cpp
+uint16 customPL = lgx->CreatePipelineLayout(myPipelineLayoutDesc);
+
+UserDefinedVertexInput vertexInput = {
+    .location = 0,
+    .offset   = 0,
+    .size     = 32,
+    .format   = LinaGX::Format::R32G32B32A32_SFLOAT,
+};
+// Create shader program with vertex & fragment stages.
+ShaderDesc shaderDesc = {
+    .stages                  = {{ShaderStage::Vertex, outCompiledBlobs[ShaderStage::Vertex]}, {ShaderStage::Fragment, outCompiledBlobs[ShaderStage::Fragment]}},
+    .colorAttachments        = colorAttachments,
+    .depthStencilDesc        = depthStencilDesc,
+    .layout                  = outLayout,
+    .polygonMode             = PolygonMode::Fill,
+    .cullMode                = cullMode,
+    .frontFace               = front,
+    .topology                = Topology::TriangleList,
+    .useCustomPipelineLayout = useCustomLayout,
+    .customPipelineLayout    = customPL,
+    .customVertexInputs      = {vertexInput},
+    .debugName               = debugName,
+};
+
+```
